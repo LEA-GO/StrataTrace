@@ -1,0 +1,45 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets and runtime config
+.env
+.env.*
+!.env.example
+appsettings.Production.json
+secrets.json
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+TestResults/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local deployment and signing secrets
+**/service-account*.json
+**/*firebase-admin*.json
+**/*.keystore
+**/*.jks
+**/.env.local
+**/secrets.json
+
+# Firebase project config and release binaries stay out of the public repo
+google-services.json
+*.apk
+*.aab

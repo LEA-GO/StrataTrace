@@ -1,0 +1,10 @@
+# Copy this file to local.properties and update values for your machine.
+# Do not commit local.properties.
+sdk.dir=C\\:\\Users\\YOUR_USERNAME\\AppData\\Local\\Android\\Sdk
+
+# Firebase Android app values. These are read at build time and allow
+# Firebase Cloud Messaging to initialise without committing google-services.json.
+FIREBASE_APPLICATION_ID=your-firebase-application-id
+FIREBASE_API_KEY=your-firebase-api-key
+FIREBASE_PROJECT_ID=your-firebase-project-id
+FIREBASE_SENDER_ID=your-firebase-sender-id

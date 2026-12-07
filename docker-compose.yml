@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: stratatrace-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-stratatrace}
+      POSTGRES_USER: ${POSTGRES_USER:-stratatrace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - stratatrace_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stratatrace} -d ${POSTGRES_DB:-stratatrace}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stratatrace-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__StrataTrace: Host=postgres;Port=5432;Database=${POSTGRES_DB:-stratatrace};Username=${POSTGRES_USER:-stratatrace};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      Database__UseInMemory: "false"
+      Database__SeedDemoData: ${SEED_DEMO_DATA:-false}
+      Authentication__SessionJwt__Issuer: StrataTrace.Api
+      Authentication__SessionJwt__Audience: StrataTrace.Android
+      Authentication__SessionJwt__SigningKey: ${SESSION_JWT_SIGNING_KEY:?Set SESSION_JWT_SIGNING_KEY in .env}
+      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
+      Authentication__Microsoft__TenantId: ${MICROSOFT_TENANT_ID:-common}
+      Authentication__Microsoft__ClientId: ${MICROSOFT_CLIENT_ID:-}
+      Authentication__Microsoft__ClientSecret: ${MICROSOFT_CLIENT_SECRET:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  stratatrace_pgdata:
