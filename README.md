@@ -1,7 +1,7 @@
 # StrataTrace: Structural Monitoring and Inspection
 
-[![Android CI](https://github.com/LEA-GO/stratatrace-structural-monitoring/actions/workflows/android-ci.yml/badge.svg)](https://github.com/LEA-GO/stratatrace-structural-monitoring/actions/workflows/android-ci.yml)
-[![API CI](https://github.com/LEA-GO/stratatrace-structural-monitoring/actions/workflows/api-ci.yml/badge.svg)](https://github.com/LEA-GO/stratatrace-structural-monitoring/actions/workflows/api-ci.yml)
+[![Android CI](https://github.com/LEA-GO/StrataTrace/actions/workflows/android-ci.yml/badge.svg)](https://github.com/LEA-GO/StrataTrace/actions/workflows/android-ci.yml)
+[![API CI](https://github.com/LEA-GO/StrataTrace/actions/workflows/api-ci.yml/badge.svg)](https://github.com/LEA-GO/StrataTrace/actions/workflows/api-ci.yml)
 
 StrataTrace is a native Android app, backed by an ASP.NET Core 10 API, for monitoring structural defects in infrastructure such as bridges. Inspectors register structures, open monitoring cases and record crack measurements with photo evidence. The system tracks how each defect's risk changes over time, and high-risk cases are escalated to an engineer, whose decision is kept for the audit trail.
 
